@@ -41,5 +41,5 @@ The `?` method indicates a *stub*: you are being asked to choose a more convinci
 
 Meanwhile, subproofs are quite like proofs, but they might have extra hypotheses, introduced by keyword `given`
 
-> *&#x3008;subproof&#x3009;* ::= *&#x3008;proof&#x3009;* | `given` *&#x3008;propositions&#x3009;* *proof&#x3009;*
+> *&#x3008;subproof&#x3009;* ::= *&#x3008;proof&#x3009;* | `given` *&#x3008;propositions&#x3009;* *proof&#x3009;* <br/>
 > *&#x3008;propositions&#x3009;* ::= *&#x3008;proposition&#x3009;* | *&#x3008;proposition&#x3009;* `,` *propositions&#x3009;*
