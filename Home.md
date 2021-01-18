@@ -27,19 +27,19 @@ Each proof has a *head* at the top, then `where`, then an indented block of zero
 
 A proof has a head, and it might have a `where` clause with subproofs. We say `where` is a "layout herald", meaning that it announces the arrival of a block of stuff, indented consistently and strictly more than the head. You can split the head over multiple lines as long as the later lines are indented more than the first: we know it's still the head until the `where` shows up.
 
-> *<subproofs>* ::= | *<indent>* *<subproof>* *<subproofs>*
+> *subproofs* ::= | *indent* *subproof* *subproofs*
 
 The block of subproofs is either empty or it has at least one subproof. It's a bit tricky to give a formal grammar for consistent indentation, but I mean enough whitespace to get you to the same indented column each time.
 
-> *<head>* ::= `prove` *<proposition>* *<method>*
+> *head* ::= `prove` *proposition* *method*
 
 Meanwhile, the head of a proof is the keyword `prove` followed by the goal (the proposition to prove) and the method (how to prove it). There are currently three available methods.
 
-> *<method>* ::= `?` | `by` *<rule>* | `from` *<proposition>*
+> *method* ::= `?` | `by` *rule* | `from` *proposition*
 
 The `?` method indicates a *stub*: you are being asked to choose a more convincing method. Otherwise you can invoke a proof rule (using the keyword `by`), or you can exploit something you know (using the keyword `from`).
 
 Meanwhile, subproofs are quite like proofs, but they might have extra hypotheses, introduced by keyword `given`
 
-> *<subproof>* ::= *<proof>* | `given` *<propositions>* *<proof>*
-> *<propositions>* ::= *<proposition>* | *<proposition>* `,` *<propositions>*
+> *subproof* ::= *proof* | `given` *propositions* *proof*
+> *propositions* ::= *proposition* | *proposition* `,` *propositions*
