@@ -4,6 +4,8 @@ Still very much under construction, `ask` is a proof assistant designed to assis
 
 To use `ask`, you feed in a partial proof, and out comes a new version of that proof which is at least as good, and hopefully better. You `ask`, and the machine collaborates with you on your proof document. It fills in missing subgoals, and I'm afraid to say, it comments out things it can't understand or doesn't see the point of. (Error reporting is terse, just now, but will improve.) Subgoals which need input from you are left as *stubs*, marked with `?`. When your proof has no stubs and `ask` can't see any way to make it better, returning your input unchanged, that means it agrees with your proof and you've completed it!
 
+## Example
+
 Here's a typical completed proof
 
     prove p & q -> q & p by ImpI where
@@ -18,3 +20,26 @@ Before getting into the detail, notice its *shape*:
       rhubarb rhubarb
 
 Each proof has a *head* at the top, then `where`, then an indented block of zero or more subproofs. (If there are no subproofs, you may skip the `where`.) Each subproof must be indented by at least one space (two is recommended) and all subproofs from the same head must be indented the same amount.
+
+## Grammar
+
+> *<proof>* ::= *<head>* | *<head>* `where` *<subproofs>*
+
+A proof has a head, and it might have a `where` clause with subproofs. We say `where` is a "layout herald", meaning that it announces the arrival of a block of stuff, indented consistently and strictly more than the head. You can split the head over multiple lines as long as the later lines are indented more than the first: we know it's still the head until the `where` shows up.
+
+> *<subproofs>* ::= | *<indent>* *<subproof>* *<subproofs>*
+
+The block of subproofs is either empty or it has at least one subproof. It's a bit tricky to give a formal grammar for consistent indentation, but I mean enough whitespace to get you to the same indented column each time.
+
+> *<head>* ::= `prove` *<proposition>* *<method>*
+
+Meanwhile, the head of a proof is the keyword `prove` followed by the goal (the proposition to prove) and the method (how to prove it). There are currently three available methods.
+
+> *<method>* ::= `?` | `by` *<rule>* | `from` *<proposition>*
+
+The `?` method indicates a *stub*: you are being asked to choose a more convincing method. Otherwise you can invoke a proof rule (using the keyword `by`), or you can exploit something you know (using the keyword `from`).
+
+Meanwhile, subproofs are quite like proofs, but they might have extra hypotheses, introduced by keyword `given`
+
+> *<subproof>* ::= *<proof>* | `given` *<propositions>* *<proof>*
+> *<propositions>* ::= *<proposition>* | *<proposition>* `,` *<propositions>*
