@@ -23,7 +23,7 @@ Each proof has a *head* at the top, then `where`, then an indented block of zero
 
 ## Grammar
 
-> *<proof>* ::= *<head>* | *<head>* `where` *<subproofs>*
+> *proof* ::= *head* | *head* `where` *subproofs*
 
 A proof has a head, and it might have a `where` clause with subproofs. We say `where` is a "layout herald", meaning that it announces the arrival of a block of stuff, indented consistently and strictly more than the head. You can split the head over multiple lines as long as the later lines are indented more than the first: we know it's still the head until the `where` shows up.
 
