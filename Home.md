@@ -46,19 +46,19 @@ Meanwhile, subproofs are quite like proofs, but they might have extra hypotheses
 > *&#x3008;subproof&#x3009;* ::= *&#x3008;proof&#x3009;* | `given` *&#x3008;propositions&#x3009;* *&#x3008;proof&#x3009;* <br/>
 > *&#x3008;propositions&#x3009;* ::= *&#x3008;proposition&#x3009;* | *&#x3008;proposition&#x3009;* `,` *&#x3008;propositions&#x3009;*
 
-But what about propositions and rules? Let me show you them in (soon to be implemented) `ask` syntax. The `prop` keyword introduces a new propositional connective by giving a template for the way you write it, with each parameter position showing the parameter *type*. `Prop` is the *type* of propositions. Then, in a `where` clause, we specify the *introduction* rules, exactly by giving a *typical example* of how to use them. Names which start with a lowercase letter (when not keywords) are *schematic variables* standing for anything of the right type. By contrast, Identifiers which begin in Uppercase (e.g., `ImpI`) are *constructors* which make things, not variables which stand for things. 
+But what about propositions and rules? Let me show you them in (soon to be implemented) `ask` syntax. The `prop` keyword introduces a new propositional connective by giving a template for the way you write it, with each parameter position showing the parameter *type*. `Prop` is the *type* of propositions. Then, in a `where` clause, we specify the *introduction* rules, exactly by giving a *typical example* of how to use them in a proof. Names which start with a lowercase letter (when not keywords) are *schematic variables* standing for anything of the right type. By contrast, Identifiers which begin in Uppercase (e.g., `ImpI`) are *constructors* which make things, not variables which stand for things. 
 
     prop Prop -> Prop where
       prove a -> b by ImpI where
-        given a prove b ?
+        given a prove b
     infixr 1 ->
 
 So, "implies" (written `->`) joins two propositions, and you prove `a -> b` by showing that given `a`, `b` follows. The `infixr 1` means that `->` has low precedence and nests to the right, i.e. `a -> b -> c` means `a -> (b -> c)`, and `(a -> b) -> c` really needs those parentheses.
 
     prop Prop & Prop where
       prove a & b by AndI where
-        prove a ?
-        prove b ?
+        prove a
+        prove b
     infixr 7 &
 
 To prove `a` "and" `b`, prove `a` and prove `b`! Again, `&` nests rightward but has higher precedence than `->`, so `a & b -> c` means `(a & b) -> c`.
@@ -67,9 +67,9 @@ Meanwhile, there is a choice of ways to prove an "or":
 
     prop Prop | Prop where
       prove a | b by OrIL where
-        prove a ?
+        prove a
       prove a | b by OrIR where
-        prove b ?
+        prove b
     infixr 6 |
 
 Note that `|` also nests to the right, and its precedence level is between that of `->` and that of `&`.
