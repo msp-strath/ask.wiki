@@ -83,9 +83,7 @@ Lastly, we have two base cases. There are propositions `False` (which cannot be 
     prop False
 
     prop True where
-      prove True by True
-
-Note that `True` is both the name of the proposition and the name of the rule which proves it.
+      prove True by TrueI
 
 ## Interactive Proof
 
