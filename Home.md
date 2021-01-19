@@ -78,12 +78,27 @@ Meanwhile, there is a choice of ways to prove an "or":
 
 Note that `|` also nests to the right, and its precedence level is between that of `->` and that of `&`.
 
-Lastly, we have two base cases. There are propositions `False` (which cannot be proven) and `True` (which can be proven with no subgoals).
+We have two base cases. There are propositions `False` (which cannot be proven) and `True` (which can be proven with no subgoals).
 
     prop False
 
     prop True where
       prove True by TrueI
+
+Whenever a subgoal is `True` or introduces `False` as a hypothesis, `ask` considers it trivial and does not demand a proof.
+
+We could use `-> False` as logical negation, but to respect the way negation and implication are independently valid notions, we take
+
+    prop Not p where
+      prove Not p by NotI where
+        given p prove False
+
+which in turn allows us to add classical `Contradiction`
+
+    prove p by Contradiction where
+      given Not p prove False
+
+We thought about demanding `prove Not (Not p)` but that leaves no choice but to invoke `NotI`, so we saved you a step.
 
 ## Interactive Proof
 
