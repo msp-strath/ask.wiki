@@ -21,10 +21,12 @@ Before getting into the detail, notice its *shape*:
 
 Each proof has a *head* at the top, then `where`, then an indented block of zero or more subproofs. (If there are no subproofs, you may skip the `where`.) Each subproof must be indented by at least one space (two is recommended) and all subproofs from the same head must be indented the same amount.
 
+
 ## Detail
 
 * the [syntax of `ask` proofs](Syntax)
 * the [built-in propositions and rules](Prelude)
+* [data types](Data-Types)
 
 
 ## Interactive Proof
