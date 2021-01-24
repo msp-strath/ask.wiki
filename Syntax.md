@@ -1,4 +1,4 @@
-# Syntax of `ask` Proofs
+# Syntax of [`ask`](..) Proofs
 
 Let's be more precise about the syntax of proofs.
 
