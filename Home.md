@@ -29,7 +29,7 @@ Each proof has a *head* at the top, then `where`, then an indented block of zero
 
 ## Interactive Proof
 
-Let's work through out example proof a step at a time. We start with a top-level stub
+Let's work through our example proof a step at a time. We start with a top-level stub
 ```
 prove p & q -> q & p ?
 ```
