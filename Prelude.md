@@ -1,7 +1,6 @@
+# Preloaded Propositions and Rules in [`ask`](Home)
 
-## Propositions and Rules
-
-Let me show you them in (soon to be implemented) `ask` syntax. The `prop` keyword introduces a new propositional connective by giving a template for the way you write it, with each parameter position showing the parameter *type*. `Prop` is the *type* of propositions. Then, in a `where` clause, we specify the *introduction* rules, exactly by giving a *typical example* of how to use them in a proof. Names which start with a lowercase letter (when not keywords) are *schematic variables* standing for anything of the right type. By contrast, Identifiers which begin in Uppercase (e.g., `ImpI`) are *constructors* which make things, not variables which stand for things. 
+The `prop` keyword introduces a new propositional connective by giving a template for the way you write it, with each parameter position showing the parameter *type*. `Prop` is the *type* of propositions. Then, in a `where` clause, we specify the *introduction* rules, exactly by giving a *typical example* of how to use them in a proof. Names which start with a lowercase letter (when not keywords) are *schematic variables* standing for anything of the right type. By contrast, Identifiers which begin in Uppercase (e.g., `ImpI`) are *constructors* which make things, not variables which stand for things. 
 
     prop Prop -> Prop where
       prove a -> b by ImpI where
