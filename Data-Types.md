@@ -30,7 +30,7 @@ data Tree x
   | Node (Tree x) x (Tree x)
 ```
 Here, `x` stands for the type of data stored in the `Node`s of the tree, and you can see that the `Node` constructor has three placeholders, for the left subtree, the value in `x` and the right subtree, respectively. We say that `Tree` is a *type* constructor and that `Leaf` and `Node` are *value* constructors. Their declaration styles differ in that we *name* the parameters of *type* constructors (and those names are in scope for the value constructor declarations) and we *type* the parameters of *value* constructors. So the `x` used as a type in the `Node` constructor template refers back to the `x` in `Tree x`. Indeed, that is how `ask` *infers* that `x` must be a `Type`. If in doubt, be fully explicit: in both sorts of declaration, it is encouraged to give *both* a name *for* the thing in a place and a type *of* the thing in the place.
-```
+```haskell
 data Tree (x :: Type)
   = Leaf
   | Node (tl :: Tree x) (k :: x) (tr :: Tree x)
