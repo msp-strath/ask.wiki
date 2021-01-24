@@ -26,7 +26,7 @@ Each proof has a *head* at the top, then `where`, then an indented block of zero
 
 * the [syntax of `ask` proofs](Syntax)
 * the [built-in propositions and rules](Prelude)
-* [data types](Data-Types)
+* [data types](Data-Types) (implemented, but not yet deployed)
 
 
 ## Interactive Proof
