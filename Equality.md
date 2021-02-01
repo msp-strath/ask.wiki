@@ -1,3 +1,5 @@
+# Equality in [`ask`](Home)
+
 This feature is not yet implemented, but I'm hoping that trying to write the documentation will help me design it.
 
 Equations are written *lhs* `=` *rhs*, and they live in type `Prop`.
