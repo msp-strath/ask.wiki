@@ -48,7 +48,7 @@ The previous proof has no `given` but `by ImpI` does a lot of work behind the sc
 
 The second line introduces a new assumption and changes our goal to `p` instead of `p -> p`, the last statement `given` tells `ask` that the formula to prove is accessible immediately in the assumption list.
 
-`ImpI` is not the only rule, we also have `AndI`, `OrIL`, `OrIR`, `NotI` and `Contradiction. Let's see what they do:`
+`ImpI` is not the only rule, we also have `AndI`, `OrIL`, `OrIR`, `NotI` and `Contradiction`. Let's see what they do:
 
 ## `ImpI`
 
