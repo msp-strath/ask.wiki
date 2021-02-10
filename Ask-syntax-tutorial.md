@@ -229,6 +229,8 @@ Each values that inhabit your type are built using _constructors_ when you write
 	                       ▲
 	                       └ Left takes a values of type `a`
   
+Constructors have to be declared with a capital letter (like `True` instead of `true`). Variables are declared using a lower-case letter (like `a`).
+
 ## Function declarations
 
 Functions in `ask` are defined in two parts, first the type signature, and second the definition, which needs to fit the type signature. For example, the following function inverts a boolean value:
