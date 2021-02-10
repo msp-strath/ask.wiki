@@ -15,7 +15,7 @@ Let us get started with proofs.
 	╭─┴─╮ ╭──┴─╮ ▼
 	prove p -> p ?
 
-Here I've used `?` to indicate that the proof isn't finished yet. You can use `?` as a placeholder for things you haven't gotten to yet, and as will place them for you whenever it generates the next step in your proof.
+Here I've used `?` to indicate that the proof isn't finished yet. You can use `?` as a placeholder for things you haven't gotten to yet, and `ask` will place them for you whenever it generates the next step in your proof.
 
 Such a formula is easy to prove: `p -> p` (read `p` _implies_ `p`)  can be proven by using the `ImpI` rule:
 
