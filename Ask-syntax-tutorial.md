@@ -231,6 +231,76 @@ Each values that inhabit your type are built using _constructors_ when you write
   
 Constructors have to be declared with a capital letter (like `True` instead of `true`). Variables are declared using a lower-case letter (like `a`).
 
+Here are more examples of data declarations:
+
+#### The type with only one inhabitant 
+
+    data Unit = Unit
+
+#### The type with _no_ inhabitants
+
+The following type is interesting for academic purposes, you can declare it, but you cannot construct values of this type, since it has no constructors.
+
+    data Impossible =
+
+#### The type of lists containing `Bool`
+
+We can use multiple constructors to declare linked lists by saying either our list is empty, or it contains a `Bool` _and_ another list, which itself could be either empty or contain more elements.
+
+    data BoolList = Empty | Cons Bool BoolList
+
+nb: The word [_Cons_](https://en.wikipedia.org/wiki/Cons) comes from [Lisp](https://en.wikipedia.org/wiki/Lisp_programming_language)
+
+#### The type of lists containing anything
+
+In the previous example, we declared lists of `Bool`, now we would like to describe lists which contain any arbitrary other type. We do this by giving `List` a type parameter `a` and using it for the `Cons` constructor. Effectively saying `Cons` takes an `a` and another list of `a`s.
+
+    data List a = Empty | Cons a (List a)
+
+Note that we can give name to the arguments of constructors, like so:
+
+    data List a = Empty | Cons (head :: a) (tail :: List a)
+
+#### The type of Natural numbers and the type of pairs of natural numbers
+
+We don't have to have multiple constructors, we can declare type with only 1 constructor. Additionally, this constructor can have multiple arguments, here we are giving two arguments to the constructor `MkPair`.
+
+    data Nat = Z | S Nat
+
+    data NatPair = MkPair Nat Nat
+
+#### The type of pairs containing any types
+
+In the previous example pairs could only contain `Nat`, here they can contain anything and we are indicating this property by giving the type `Pair` two type parameters, `a` and `b`
+
+
+    data Pair a b = MkPair (fst :: a) (snd :: b)
+
+
+#### The type of triples of any types
+
+
+    data Triple a b c = MkTriple (fst :: a) (snd :: b) (trd :: c)
+
+
+A fun brain teaser is trying to figure out how this is almost the same as
+
+    Pair a (Pair b c)
+
+You can do this by implementing the two functions:
+
+    TripleToPairs :: Triple a b c -> Pair a (Pair b c)
+    PairsToTriple :: Pair a (Pair b c) -> Triple a b c
+
+
+#### The type of two things of the same type
+
+Here our constructor takes two arguments but of the same type `a`.
+
+
+    data Same a = MkSame a a
+
+
 ## Function declarations
 
 Functions in `ask` are defined in two parts, first the type signature, and second the definition, which needs to fit the type signature. For example, the following function inverts a boolean value:
@@ -308,8 +378,11 @@ In order to process those definitions, we are going to use functions that use th
 For example, in the next function we are going to double a `Natural` by doing _nothing_ when we are looking at `Zero` and by adding one extra layer of `Successor` when we are looking at a `Successor` and then call the `double` function recursively
 
 	double :: Natural -> Natural
+
+                             ┌ Here we advertise our plan to make a recursive call 
+                        ╭────┴────╮
 	define double x inductively x -- inductive definition on `x`
-	  define double x from x -- inspect `x`
+	  define double x from x      -- inspect `x`
 	    define double Zero = Zero -- in case of `Zero` return `Zero`
 	    define double (Successor n) = Successor (Successor (double n))
 	                                  ╰─────────┬────────╯ ╰──┬──╯
