@@ -379,8 +379,8 @@ For example, in the next function we are going to double a `Natural` by doing _n
 
 	double :: Natural -> Natural
 
-                             ┌ Here we advertise our plan to make a recursive call 
-                        ╭────┴────╮
+                         ┌ Here we advertise our plan to make a recursive call 
+                    ╭────┴────╮
 	define double x inductively x -- inductive definition on `x`
 	  define double x from x      -- inspect `x`
 	    define double Zero = Zero -- in case of `Zero` return `Zero`
