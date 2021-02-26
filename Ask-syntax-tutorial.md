@@ -215,7 +215,7 @@ Values and their types are defined with `data` declarations:
 	  │    │         ┌ The values we can construct
 	╭─┴╮ ╭─┴╮   ╭────┴─────╮
 	data Bool = True | False
-			         ▲
+			 ▲
 	                 └ The pipe separates the different values
 
 `data` is followed by the _name_ of the type, then an `=` sign and finally the values that will be in this type. Here we have declared the values `True` and `False` and have given them the type name `Bool`. This mean everywhere we are dealing with the type `Bool` we can expect it to be either one of two values, either `False` or `True`. We say that `True` and `False` _inhabit_ the type `Bool`.
